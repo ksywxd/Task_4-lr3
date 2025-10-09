@@ -51,7 +51,7 @@ void checkInputIntNK(int& n, int& k) {
     }
 }
 
-void checkInputX(double& x, int i) {
+void checkInputX(double& x) {
     while (true) {
         std::cout << "Введите x: ";
         std::string line;
