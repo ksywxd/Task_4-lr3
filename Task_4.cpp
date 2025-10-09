@@ -113,7 +113,7 @@ void Task() {
 
 void Menu() {
     std::cout << "\tTask 4\n";
-    std::cout << "Используя цикл while вычислить 𝑁 = ∑ (𝑎𝑖 − 𝑏𝑖)^2\n";
+    std::cout << "Вычисляются функции S(x) и Y(x). Выводится значение двух функций и погрешность.\n";
     std::cout << "Creator: Kseniya Siamionava\n";
 }
 
