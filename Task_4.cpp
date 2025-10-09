@@ -4,15 +4,6 @@
 #include <iomanip>
 #include <sstream> //для 'сканера' текста (string stream)
 
-long long factorial(int n) {
-    if (n == 0) return 1;
-    long long result = 1;
-    for (int i = 1; i <= n; ++i) {
-        result *= i;
-    }
-    return result;
-}
-
 void checkInputChoice(int& choice) {
     while (true) {
         std::cout << "Start?\n1. YES\n2. EXIT\n3. show menu\n";
@@ -84,18 +75,16 @@ void checkInputX(double& x, int i) {
 }
 
 double calculateS(double x, int n) {
-    double sum = 0, coeff;
-    for (int i = 0; i <= n; i++) {
-        if (i == 0) {
-            coeff = 1;
-        }
-        if (i == 1) {
-            coeff = x;
-        }
-        else {
-            coeff = ((i * i + 1) / factorial(i)) * pow(x / 2, i);
-        }
-        sum += coeff;
+    double sum = 1.0; // i = 0
+    if (n >= 1) {
+        sum += x; // i = 1
+    }
+    
+    double previous_term = x; // член для i=1
+    for (int i = 2; i <= n; i++) {
+        double term = previous_term * (x / 2.0) * (i*i + 1.0) / (i * ((i-1)*(i-1) + 1.0));
+        sum += term;
+        previous_term = term;
     }
     return sum;
 }
